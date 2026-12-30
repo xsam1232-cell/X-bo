@@ -1,0 +1,24 @@
+services:
+  - type: web
+    name: buddy-sam
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python main.py
+    disk:
+      name: botdata
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: ADMIN_ID
+        sync: false
+      - key: OWNER_NAME
+        sync: false
+      - key: BOT_USERNAME
+        sync: false
+      - key: MCP_TOKEN
+        sync: false
+      - key: DATA_DIR
+        value: /var/data
